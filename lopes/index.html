@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Good ValiPizza</title>
+</head>
+<body>
+        <img src="valiPizza.png" width="100">
+
+<script>
+let nome = prompt("Qual é o seu nome?");
+alert("Prazer, " + nome + "! Vamos montar seu pedido.");
+
+alert("CARDAPIO\n\nTamanhos:\n1 - Pequena: R$ 30\n2 - Media: R$ 45\n3 - Grande: R$ 60\n4 - Familia: R$ 80\n\nSabores:\n1 - Mucarela: sem acrescimo\n2 - Calabresa: sem acrescimo\n3 - Frango com catupiry: + R$ 5\n4 - Portuguesa: + R$ 8");
+
+let tamanho = prompt("Escolha o tamanho:\n1 - Pequena (R$ 30)\n2 - Media (R$ 45)\n3 - Grande (R$ 60)\n4 - Familia (R$ 80)");
+let precoTamanho = 0;
+let nomeTamanho = "";
+
+if (tamanho == 1) { nomeTamanho = "Pequena"; precoTamanho = 30; }
+if (tamanho == 2) { nomeTamanho = "Media"; precoTamanho = 45; }
+if (tamanho == 3) { nomeTamanho = "Grande"; precoTamanho = 60; }
+if (tamanho == 4) { nomeTamanho = "Familia"; precoTamanho = 80; }
+
+let sabor = prompt("Escolha o sabor:\n1 - Mucarela\n2 - Calabresa\n3 - Frango com catupiry (+ R$ 5)\n4 - Portuguesa (+ R$ 8)");
+let precoSabor = 0;
+let nomeSabor = "";
+
+if (sabor == 1) { nomeSabor = "Mucarela"; precoSabor = 0; }
+if (sabor == 2) { nomeSabor = "Calabresa"; precoSabor = 0; }
+if (sabor == 3) { nomeSabor = "Frango com catupiry"; precoSabor = 5; }
+if (sabor == 4) { nomeSabor = "Portuguesa"; precoSabor = 8; }
+
+let borda = confirm("Deseja borda recheada por R$ 10?");
+let refri = confirm("Deseja refrigerante por R$ 8?");
+
+let entrega = prompt("Como deseja receber?\n1 - Retirada (sem taxa)\n2 - Entrega (taxa R$ 7)");
+let taxa = 0;
+let tipoEntrega = "Retirada no estabelecimento";
+let endereco = "";
+
+if (entrega == 2) {
+  tipoEntrega = "Entrega em domicilio";
+  taxa = 7;
+  endereco = prompt("Digite seu endereco completo:");
+}
+
+let pagamento = prompt("Forma de pagamento:\n1 - PIX (10% de desconto)\n2 - Dinheiro (5% de desconto)\n3 - Cartao de debito\n4 - Cartao de credito (+ 3%)");
+let nomePagamento = "";
+let desconto = 0;
+let acrescimo = 0;
+
+if (pagamento == 1) { nomePagamento = "PIX"; desconto = 0.10; }
+if (pagamento == 2) { nomePagamento = "Dinheiro"; desconto = 0.05; }
+if (pagamento == 3) { nomePagamento = "Cartao de debito"; }
+if (pagamento == 4) { nomePagamento = "Cartao de credito"; acrescimo = 0.03; }
+
+let subtotal = precoTamanho + precoSabor + taxa;
+if (borda) subtotal = subtotal + 10;
+if (refri) subtotal = subtotal + 8;
+
+let valorDesconto = subtotal * desconto;
+let valorAcrescimo = subtotal * acrescimo;
+let total = subtotal - valorDesconto + valorAcrescimo;
+
+let resumo = "RESUMO DO PEDIDO\n\nCliente: " + nome + "\nTamanho: " + nomeTamanho + " - R$ " + precoTamanho + "\nSabor: " + nomeSabor + " - R$ " + precoSabor + "\nBorda: " + (borda ? "Sim - R$ 10" : "Nao") + "\nRefrigerante: " + (refri ? "Sim - R$ 8" : "Nao") + "\nRecebimento: " + tipoEntrega + "\nEndereco: " + endereco + "\nTaxa: R$ " + taxa + "\nPagamento: " + nomePagamento + "\n\nSubtotal: R$ " + subtotal + "\nDesconto: R$ " + valorDesconto + "\nAcrescimo: R$ " + valorAcrescimo + "\nTOTAL: R$ " + total + "\n\nDeseja confirmar o pedido?";
+
+if (confirm(resumo)) {
+  alert("Pedido realizado! Obrigado, " + nome + "! Total: R$ " + total);
+} else {
+  alert("Pedido cancelado.");
+}
+</script>
+
+<h1>The Good ValiPizza</h1>
+<h2>As melhores pizzas, no melhor lugar!</h2>
+<p>Atualize a pagina para fazer um novo pedido.</p>
+
+</body>
+</html>
